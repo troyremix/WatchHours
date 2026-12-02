@@ -1,0 +1,9 @@
+{
+  "name": "watchhours",
+  "private": true,
+  "type": "module",
+  "description": "Apple 健康导出文件的本地设备运动报告",
+  "scripts": {
+    "test": "node --test tests/health.test.mjs tests/gallery.test.mjs"
+  }
+}

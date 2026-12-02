@@ -1,0 +1,153 @@
+{
+  "days": 365,
+  "models": {
+    "Apple Watch Series 7": {
+      "workouts": 49,
+      "workoutMinutes": 2627,
+      "workoutTypes": {
+        "Yoga": 7,
+        "Running": 20,
+        "Swimming": 2,
+        "Cycling": 9,
+        "TraditionalStrengthTraining": 6,
+        "Walking": 4,
+        "Hiking": 1
+      },
+      "pulseReadings": 2987,
+      "sleepNights": 60,
+      "sleepMinutes": 26464,
+      "phoneActivityMinutes": 0,
+      "phoneDays": 0,
+      "stepCount": 0,
+      "distanceKm": 0
+    },
+    "Apple Watch Series 9": {
+      "workouts": 115,
+      "workoutMinutes": 6158,
+      "workoutTypes": {
+        "Running": 49,
+        "Yoga": 12,
+        "TraditionalStrengthTraining": 7,
+        "Walking": 15,
+        "Hiking": 7,
+        "Cycling": 20,
+        "Swimming": 5
+      },
+      "pulseReadings": 6704,
+      "sleepNights": 133,
+      "sleepMinutes": 58600,
+      "phoneActivityMinutes": 0,
+      "phoneDays": 0,
+      "stepCount": 0,
+      "distanceKm": 0
+    },
+    "Apple Watch Ultra 2": {
+      "workouts": 122,
+      "workoutMinutes": 6795,
+      "workoutTypes": {
+        "Cycling": 32,
+        "Walking": 12,
+        "Running": 34,
+        "Hiking": 6,
+        "TraditionalStrengthTraining": 24,
+        "Yoga": 11,
+        "Swimming": 3
+      },
+      "pulseReadings": 7399,
+      "sleepNights": 133,
+      "sleepMinutes": 58358,
+      "phoneActivityMinutes": 0,
+      "phoneDays": 0,
+      "stepCount": 0,
+      "distanceKm": 0
+    },
+    "iPhone 14 Pro": {
+      "workouts": 0,
+      "workoutMinutes": 0,
+      "workoutTypes": {},
+      "pulseReadings": 0,
+      "sleepNights": 0,
+      "sleepMinutes": 0,
+      "phoneActivityMinutes": 6592,
+      "phoneDays": 147,
+      "stepCount": 563962,
+      "distanceKm": 403.2344
+    },
+    "iPhone 16 Pro": {
+      "workouts": 0,
+      "workoutMinutes": 0,
+      "workoutTypes": {},
+      "pulseReadings": 0,
+      "sleepNights": 0,
+      "sleepMinutes": 0,
+      "phoneActivityMinutes": 9638,
+      "phoneDays": 210,
+      "stepCount": 819031,
+      "distanceKm": 585.6102
+    }
+  },
+  "months": {
+    "2025-12": {
+      "workouts": 23,
+      "minutes": 1249
+    },
+    "2026-01": {
+      "workouts": 21,
+      "minutes": 1180
+    },
+    "2026-02": {
+      "workouts": 21,
+      "minutes": 1047
+    },
+    "2026-03": {
+      "workouts": 21,
+      "minutes": 1253
+    },
+    "2026-04": {
+      "workouts": 27,
+      "minutes": 1293
+    },
+    "2026-05": {
+      "workouts": 24,
+      "minutes": 1268
+    },
+    "2026-06": {
+      "workouts": 17,
+      "minutes": 1108
+    },
+    "2026-07": {
+      "workouts": 25,
+      "minutes": 1492
+    },
+    "2026-08": {
+      "workouts": 30,
+      "minutes": 1401
+    },
+    "2026-09": {
+      "workouts": 25,
+      "minutes": 1465
+    },
+    "2026-10": {
+      "workouts": 29,
+      "minutes": 1586
+    },
+    "2026-11": {
+      "workouts": 23,
+      "minutes": 1238
+    }
+  },
+  "sports": {
+    "Yoga": 30,
+    "Running": 103,
+    "Swimming": 10,
+    "Cycling": 61,
+    "TraditionalStrengthTraining": 37,
+    "Walking": 31,
+    "Hiking": 14
+  },
+  "totalWorkouts": 286,
+  "totalWorkoutMinutes": 15580,
+  "totalSleepMinutes": 143422,
+  "totalPulseReadings": 17090,
+  "recordElements": 24226
+}

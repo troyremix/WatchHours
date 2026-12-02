@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+/apple_health_export/
+/export.zip
+/export.xml
+/导出.zip
+/导出.xml

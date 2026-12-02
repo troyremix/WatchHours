@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fafbf9">
+  <meta name="description" content="从 Apple 健康导出文件，在本机查看不同 Apple Watch 和 iPhone 的运动、心率、睡眠与活动记录，制作设备报告分享图。">
+  <title>WatchHours · 设备运动报告</title>
+  <link rel="icon" href="assets/mark.png?v=2" type="image/png">
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script type="module" src="src/app.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">跳到报告</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#overview" aria-label="WatchHours 报告首页"><span class="brand-mark" aria-hidden="true"><i></i></span><span>Watch<em>Hours</em></span></a>
+      <nav class="topnav" aria-label="主导航">
+        <button data-nav="overview" class="nav-active">报告总览</button>
+        <button data-nav="devices">我的设备</button>
+        <button data-action="guide">导出指南</button>
+      </nav>
+      <button class="btn btn-dark import-top" data-action="import"><i data-icon="import"></i>导入数据</button>
+    </div>
+  </header>
+  <main id="overview" class="shell">
+    <section class="hero" id="hero" aria-label="设备报告">
+      <div class="hero-copy">
+        <div class="hero-meta"><span class="source-badge" id="source-badge">示例数据</span><span class="period-text" id="period-label" aria-live="polite">正在读取报告…</span><button class="cover-reset" id="cover-reset" data-device="" hidden>查看全部设备</button></div>
+        <h1 id="cover-name" tabindex="-1">腕上时光</h1>
+        <h2 class="hero-label" id="hero-title">累计运动时长</h2>
+        <div class="hero-number" id="hero-number" aria-live="polite">—</div>
+        <div class="hero-actions">
+          <button class="btn btn-dark" data-action="share"><i data-icon="image"></i>生成分享图</button>
+          <button class="btn btn-clear" id="period-button" data-action="period"><i data-icon="calendar"></i><span>全部时间</span><i class="mini" data-icon="chevron"></i></button>
+        </div>
+      </div>
+      <figure class="studio" id="studio">
+        <div class="product-stage" id="product-stage">
+          <div class="dial-print" aria-hidden="true"></div>
+          <div class="product-deck" id="product-deck"></div>
+        </div>
+        <figcaption><span class="studio-dot" aria-hidden="true"></span><span id="studio-caption"></span></figcaption>
+      </figure>
+    </section>
+
+    <div class="metrics" aria-label="报告指标">
+      <button class="metric tile" data-metric="training"><span class="metric-heading"><span class="icon-bubble orange"><i data-icon="activity"></i></span><span id="metric-title-training">训练次数</span></span><span class="metric-body"><span class="metric-value" id="metric-training">—</span><canvas class="spark" id="spark-training" aria-hidden="true"></canvas></span><span class="metric-foot" id="foot-training">有运动记录的日期</span></button>
+      <button class="metric tile" data-metric="heart"><span class="metric-heading"><span class="icon-bubble coral"><i data-icon="heart"></i></span><span id="metric-title-heart">平均心率</span></span><span class="metric-body"><span class="metric-value" id="metric-heart">—</span><canvas class="spark" id="spark-heart" aria-hidden="true"></canvas></span><span class="metric-foot" id="foot-heart">记录到的心率读数</span></button>
+      <button class="metric tile" data-metric="sleep"><span class="metric-heading"><span class="icon-bubble violet"><i data-icon="moon"></i></span><span id="metric-title-sleep">累计睡眠</span></span><span class="metric-body"><span class="metric-value" id="metric-sleep">—</span><canvas class="spark" id="spark-sleep" aria-hidden="true"></canvas></span><span class="metric-foot" id="foot-sleep">记录到的睡眠阶段</span></button>
+    </div>
+
+    <section id="devices" class="devices-panel" aria-labelledby="devices-title">
+      <div class="collection-head"><div><h2 id="devices-title">我的设备</h2><p id="scope-meta">按型号查看记录</p></div>
+        <div class="collection-filters"><div class="switch" id="family-switch" aria-label="设备类别"></div>
+        <label class="scope-control"><span id="scope-label">全部设备</span><i data-icon="chevron" class="mini"></i><select id="scope" aria-label="筛选设备型号"></select></label></div>
+      </div>
+      <div id="device-list" class="device-list"></div>
+    </section>
+    <div class="analysis-grid">
+      <section class="tile panel trend-panel" aria-labelledby="trend-title">
+        <div class="panel-head"><div><h2 id="trend-title">运动趋势</h2><p id="chart-caption">每月运动时长</p></div><div class="switch" id="trend-switch" aria-label="趋势时间间隔"><button data-scale="week" aria-pressed="false">周</button><button data-scale="month" class="chosen" aria-pressed="true">月</button></div></div>
+        <div id="trend-chart" class="trend-chart"></div>
+        <div class="chart-key"><span><b></b><span id="chart-unit">运动时长 · 小时</span></span><output id="chart-readout" aria-live="polite"></output></div>
+      </section>
+      <section class="tile panel" aria-labelledby="breakdown-title"><div class="panel-head"><div><h2 id="breakdown-title">运动项目</h2><p id="breakdown-desc">各项运动占累计时长的比例</p></div><i class="section-icon" data-icon="activity"></i></div><div id="sports"></div></section>
+    </div>
+    <div class="secondary-grid">
+      <section class="tile panel" aria-labelledby="detail-title"><div class="panel-head"><div><h2 id="detail-title">健康记录</h2><p id="detail-caption">当前设备与时间范围</p></div><i class="section-icon" data-icon="pulse"></i></div><div id="health-facts" class="facts-list"></div></section>
+      <section class="guide-strip"><span class="guide-glyph"><i data-icon="book"></i></span><div><h2>从 iPhone 导出健康数据</h2><p>将「健康」导出的 ZIP 保存到「文件」，即可在本机生成自己的设备报告。</p></div><button class="btn" data-action="guide">查看导出指南</button></section>
+    </div>
+  </main>
+  <footer class="shell site-footer"><span class="footer-name">Watch<em>Hours</em></span><span><i data-icon="lock"></i>健康文件仅在本机处理</span><button data-action="art">产品图来源</button><button data-action="method">统计说明</button><button id="back-demo" hidden>返回示例</button></footer>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="dialog-import" aria-labelledby="import-title">
+    <button class="x" data-close aria-label="关闭"><i data-icon="x"></i></button>
+    <span class="dialog-icon"><i data-icon="import"></i></span><h2 id="import-title">导入健康数据</h2>
+    <p class="dialog-intro">选择 iPhone「健康」导出的 ZIP，或解压后的健康 XML。</p>
+    <div id="drop-zone" class="drop-zone"><span class="file-glyph"><i data-icon="file"></i></span><strong>拖入导出文件</strong><span>或从设备中选择</span><button class="btn btn-dark" id="choose-file">选择文件</button></div>
+    <input id="file-input" type="file" accept=".zip,.xml,application/zip,application/xml,text/xml" hidden>
+    <div class="parse-progress" id="parse-progress" hidden><div class="progress-info"><strong id="progress-label">读取文件</strong><b id="progress-number">0%</b></div><progress max="100" value="0" id="progress-bar"></progress><p>大文件会分块读取，请保持页面打开。</p><button class="btn" id="cancel-read">取消读取</button></div>
+    <p id="import-error" class="error-note" role="alert" hidden></p>
+    <p class="local-note"><i data-icon="lock"></i>文件留在本机，报告在当前页面生成。</p>
+    <div class="dialog-bottom"><button class="text-btn" data-action="guide">怎么导出健康数据？</button><a class="text-btn" href="assets/example.zip" download="WatchHours-示例健康数据.zip">下载示例 ZIP</a></div>
+  </dialog>
+  <dialog id="dialog-guide" aria-labelledby="guide-title">
+    <button class="x" data-close aria-label="关闭"><i data-icon="x"></i></button>
+    <span class="dialog-icon"><i data-icon="book"></i></span><h2 id="guide-title">健康数据导出指南</h2><p class="dialog-intro">在你的 iPhone 上完成这三步。</p>
+    <ol class="guide-steps">
+      <li><span>1</span><div><h3>打开「健康」App</h3><p>在「摘要」页面，轻点右上角的个人头像。</p></div></li>
+      <li><span>2</span><div><h3>点「导出所有健康数据」</h3><p>滑到个人资料页底部，选择导出并确认。记录较多时，生成压缩包需要几分钟。</p></div></li>
+      <li><span>3</span><div><h3>存储到「文件」，回到这里导入</h3><p>在分享菜单中选择「存储到文件」。保存到「我的 iPhone」后，直接选择 ZIP 即可。</p></div></li>
+    </ol>
+    <div class="dialog-bottom"><a class="text-btn" href="https://support.apple.com/zh-cn/guide/iphone/iph5ede58c3d/ios" target="_blank" rel="noreferrer">Apple 官方指南</a><button class="btn btn-dark" data-action="import"><i data-icon="import"></i>导入数据</button></div>
+  </dialog>
+  <dialog id="dialog-period" aria-labelledby="range-title">
+    <button class="x" data-close aria-label="关闭"><i data-icon="x"></i></button><h2 id="range-title">时间范围</h2><p class="dialog-intro" id="available-range"></p>
+    <div class="range-presets"><button data-preset="all">全部时间</button><button data-preset="365">近一年</button><button data-preset="90">近 90 天</button><button data-preset="30">近 30 天</button></div>
+    <form id="range-form"><div class="date-pair"><label>开始日期<input type="date" id="date-from" required></label><label>结束日期<input type="date" id="date-to" required></label></div><p class="error-note" id="date-error" hidden></p><button class="btn btn-dark full" type="submit">应用时间范围</button></form>
+  </dialog>
+  <dialog id="dialog-share" class="share-dialog" aria-labelledby="share-title">
+    <button class="x" data-close aria-label="关闭"><i data-icon="x"></i></button>
+    <div class="share-layout"><div class="poster-stage"><img id="poster-preview" alt="当前设备和时间范围的分享图预览"></div><div class="share-options">
+      <span class="dialog-icon"><i data-icon="image"></i></span><h2 id="share-title">生成分享图</h2><p class="dialog-intro" id="share-summary"></p>
+      <fieldset><legend>风格</legend><div class="choice-row"><button data-theme="dark" aria-pressed="true"><b class="swatch dark-swatch"></b>曜黑</button><button data-theme="light" aria-pressed="false"><b class="swatch light-swatch"></b>雾白</button></div></fieldset>
+      <fieldset><legend>尺寸</legend><div class="choice-row"><button data-ratio="portrait" aria-pressed="true">竖版 4∶5</button><button data-ratio="square" aria-pressed="false">方形 1∶1</button></div></fieldset>
+      <button class="btn btn-dark full" id="save-poster"><i data-icon="image"></i>保存 PNG</button><button class="btn full" id="native-share" hidden>系统分享</button><p class="share-hint">手机上也可以长按预览图保存。</p>
+    </div></div>
+  </dialog>
+  <dialog id="dialog-detail" aria-labelledby="metric-dialog-title"><button class="x" data-close aria-label="关闭"><i data-icon="x"></i></button><span class="dialog-icon"><i data-icon="pulse"></i></span><h2 id="metric-dialog-title"></h2><p class="dialog-intro" id="metric-dialog-sub"></p><div id="metric-detail" class="facts-list"></div><p class="metric-note" id="metric-detail-note"></p></dialog>
+  <dialog id="dialog-art" aria-labelledby="art-title"><button class="x" data-close aria-label="关闭"><i data-icon="x"></i></button><h2 id="art-title">产品图来源</h2><p class="dialog-intro">图片来自 Apple，按健康记录中的型号匹配。颜色和表带采用 Apple 的示例搭配。</p><div id="art-sources" class="art-sources"></div></dialog>
+  <dialog id="dialog-product" class="product-dialog" aria-labelledby="product-title"><button class="x" data-close aria-label="关闭"><i data-icon="x"></i></button><div class="detail-photo"><img id="product-photo" alt=""></div><h2 id="product-title"></h2><p id="product-finish"></p><a id="product-source" class="text-btn" target="_blank" rel="noreferrer">查看 Apple 官方来源</a></dialog>
+  <dialog id="dialog-method" aria-labelledby="method-title"><button class="x" data-close aria-label="关闭"><i data-icon="x"></i></button><h2 id="method-title">统计说明</h2><dl class="method-list">
+    <dt>设备型号</dt><dd>优先读取记录中的硬件编号。同一来源能对应到唯一型号时，也会合并到该型号。型号不明确的记录单独显示。</dd>
+    <dt>训练时长</dt><dd>优先使用 Apple 健康写入的训练时长。缺少时长时按起止时间扣除已记录的暂停。相同项目且起止时间相同的训练只计一次。</dd>
+    <dt>心率与估算心跳</dt><dd>平均心率取自所选范围的有效读数。估算心跳只计算同型号、同一记录来源相隔不超过 60 秒的读数，用相邻读数的平均心率乘以覆盖时间。</dd>
+    <dt>睡眠</dt><dd>累计已入睡的各阶段，合并重叠区间。清醒与卧床记录不计入睡眠。按当地中午划分前后两晚。</dd>
+    <dt>iPhone 活动记录时长</dt><dd>合并手机记录的步数和步行跑步距离所覆盖的时间段。手机亮屏使用时长需在系统「屏幕时间」中查看。</dd>
+    <dt>日期与隐私</dt><dd>以记录的本地日期汇总。最近 30 天等范围以最后一个记录日为基准。文件与报告留在当前页面，刷新后可重新导入。</dd>
+  </dl></dialog>
+  <noscript>请启用 JavaScript，以便在本机读取 Apple 健康导出文件。</noscript>
+</body></html>
