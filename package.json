@@ -1,6 +1,7 @@
 {
   "name": "watchhours",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Apple 健康导出文件的本地设备运动报告",
   "scripts": {

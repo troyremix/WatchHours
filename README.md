@@ -2,6 +2,8 @@
 
 WatchHours 把 iPhone「健康」导出的 ZIP 变成一份设备报告。点一块 Apple Watch，就能看到它陪你运动了多久、记录了多少次训练，以及这段时间里的心率和睡眠。设备、日期和统计结果都可以一起保存成分享图。
 
+[在线使用 WatchHours](https://watchhours.vernalbarge4.chatgpt.site/)
+
 <img src="docs/sample-report.png" alt="示例报告，包含三款 Apple Watch 的官方产品图和一年内的运动统计" width="340">
 
 ## 在本机打开
@@ -44,8 +46,10 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 node --test tests/health.test.mjs tests/gallery.test.mjs
 ```
 
-## 素材与第三方组件
+## 开源许可与素材
 
-每款设备都附有 Apple 官方说明页和原始产品图链接，图像版权归其权利人所有。[产品图来源清单](dist/assets/devices/catalog.json)
+WatchHours 的原创代码采用 MIT 许可，允许使用、修改、分发和商用。分发代码副本时请保留版权与许可声明。[MIT 许可全文](LICENSE)
+
+Apple 产品图（包括示例报告中的产品图）及相关商标权利归各自权利人所有，使用这些素材须遵循权利人的条款。每款设备都附有 Apple 官方说明页和原始产品图链接。[产品图来源清单](dist/assets/devices/catalog.json)
 
 硬件型号名称来自 DeviceKit，ZIP 解码使用 fflate。Geist 和 Instrument Serif 字体随项目提供。对应的许可分别保存在资源目录中。[型号表许可](dist/assets/model-names-license.txt) · [fflate 许可](dist/vendor/fflate-LICENSE.txt) · [Geist 许可](dist/assets/geist-LICENSE.txt) · [Instrument Serif 许可](dist/assets/instrument-serif-LICENSE.txt)
