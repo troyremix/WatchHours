@@ -8,8 +8,8 @@
   <title>WatchHours · 设备运动报告</title>
   <link rel="icon" href="assets/mark.png?v=2" type="image/png">
   <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script type="module" src="src/app.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script type="module" src="src/app.js?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#overview">跳到报告</a>
@@ -53,6 +53,7 @@
 
     <section id="devices" class="devices-panel" aria-labelledby="devices-title">
       <div class="collection-head"><div><h2 id="devices-title">我的设备</h2><p id="scope-meta">按型号查看记录</p></div>
+        <button id="device-view-report" class="device-view-report" data-action="selected-report" hidden>查看所选报告</button>
         <div class="collection-filters"><div class="switch" id="family-switch" aria-label="设备类别"></div>
         <label class="scope-control"><span id="scope-label">全部设备</span><i data-icon="chevron" class="mini"></i><select id="scope" aria-label="筛选设备型号"></select></label></div>
       </div>
@@ -78,7 +79,7 @@
     <button class="x" data-close aria-label="关闭"><i data-icon="x"></i></button>
     <span class="dialog-icon"><i data-icon="import"></i></span><h2 id="import-title">导入健康数据</h2>
     <p class="dialog-intro">选择 iPhone「健康」导出的 ZIP，或解压后的健康 XML。</p>
-    <div id="drop-zone" class="drop-zone"><span class="file-glyph"><i data-icon="file"></i></span><strong>拖入导出文件</strong><span>或从设备中选择</span><button class="btn btn-dark" id="choose-file">选择文件</button></div>
+    <div id="drop-zone" class="drop-zone"><span class="file-glyph"><i data-icon="file"></i></span><strong class="drop-desktop">拖入导出文件</strong><span class="drop-desktop">或从设备中选择</span><strong class="drop-mobile">从「文件」导入</strong><button class="btn btn-dark" id="choose-file">选择文件</button></div>
     <input id="file-input" type="file" accept=".zip,.xml,application/zip,application/xml,text/xml" hidden>
     <div class="parse-progress" id="parse-progress" hidden><div class="progress-info"><strong id="progress-label">读取文件</strong><b id="progress-number">0%</b></div><progress max="100" value="0" id="progress-bar"></progress><p>大文件会分块读取，请保持页面打开。</p><button class="btn" id="cancel-read">取消读取</button></div>
     <p id="import-error" class="error-note" role="alert" hidden></p>
@@ -106,7 +107,7 @@
       <span class="dialog-icon"><i data-icon="image"></i></span><h2 id="share-title">生成分享图</h2><p class="dialog-intro" id="share-summary"></p>
       <fieldset><legend>风格</legend><div class="choice-row"><button data-theme="dark" aria-pressed="true"><b class="swatch dark-swatch"></b>曜黑</button><button data-theme="light" aria-pressed="false"><b class="swatch light-swatch"></b>雾白</button></div></fieldset>
       <fieldset><legend>尺寸</legend><div class="choice-row"><button data-ratio="portrait" aria-pressed="true">竖版 4∶5</button><button data-ratio="square" aria-pressed="false">方形 1∶1</button></div></fieldset>
-      <button class="btn btn-dark full" id="save-poster"><i data-icon="image"></i>保存 PNG</button><button class="btn full" id="native-share" hidden>系统分享</button><p class="share-hint">手机上也可以长按预览图保存。</p>
+      <div class="share-actions"><button class="btn btn-dark full" id="save-poster"><i data-icon="image"></i>保存 PNG</button><button class="btn full" id="native-share" hidden>系统分享</button></div><p class="share-hint" id="share-hint" role="status">手机上也可以长按预览图保存。</p>
     </div></div>
   </dialog>
   <dialog id="dialog-detail" aria-labelledby="metric-dialog-title"><button class="x" data-close aria-label="关闭"><i data-icon="x"></i></button><span class="dialog-icon"><i data-icon="pulse"></i></span><h2 id="metric-dialog-title"></h2><p class="dialog-intro" id="metric-dialog-sub"></p><div id="metric-detail" class="facts-list"></div><p class="metric-note" id="metric-detail-note"></p></dialog>

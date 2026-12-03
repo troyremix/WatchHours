@@ -20,7 +20,9 @@ export function shortModel(name) {
 }
 
 export function photoURL(entry) {
-  return new URL("../assets/devices/"+encodeURIComponent(entry.file),import.meta.url).href;
+  const url=new URL("../assets/devices/"+encodeURIComponent(entry.file),import.meta.url);
+  if (entry.revision) url.searchParams.set("v",entry.revision);
+  return url.href;
 }
 
 export function coverModels(devices,totals,scope,phone,catalog) {

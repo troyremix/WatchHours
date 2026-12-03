@@ -1,5 +1,5 @@
-import {numeric,shortDay,trendBuckets,hours,sleepMetric} from "./report.js";
-import {photoURL,productLayout,paletteFor,shortModel,calendarDots} from "./gallery.js";
+import {numeric,shortDay,trendBuckets,hours,sleepMetric,fillRoundedRect} from "./report.js?v=3";
+import {photoURL,productLayout,paletteFor,shortModel,calendarDots} from "./gallery.js?v=3";
 
 const family='Geist,"PingFang SC","Microsoft YaHei",sans-serif';
 const serif='"Instrument Serif",Georgia,serif';
@@ -18,7 +18,7 @@ function text(ctx,value,x,y,size,color,weight=500,maxWidth=Infinity,italic=false
   return ctx.measureText(value).width;
 }
 function rect(ctx,x,y,w,h,r,color) {
-  ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+  ctx.fillStyle=color;fillRoundedRect(ctx,x,y,w,h,r);
 }
 function clock(ctx,x,y,r,ink,paper) {
   ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();

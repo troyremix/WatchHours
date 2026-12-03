@@ -1,15 +1,17 @@
-import {summarize,trendBuckets,sparkValues,sparkline,renderIcons,isoDay,shortDay,parseDay,numeric,hours,duration,sleepMetric,sportName,sportColors} from "./report.js";
-import {posterBlob} from "./poster.js?v=2";
-import {paletteFor,shortModel,photoURL,coverModels,productLayout,calendarDots} from "./gallery.js";
+import {summarize,trendBuckets,sparkValues,sparkline,renderIcons,isoDay,shortDay,parseDay,numeric,hours,duration,sleepMetric,sportName,sportColors} from "./report.js?v=3";
+import {posterBlob} from "./poster.js?v=3";
+import {paletteFor,shortModel,photoURL,coverModels,productLayout,calendarDots} from "./gallery.js?v=3";
 
 const $=id=>document.getElementById(id);
 const make=(tag,cls,content)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(content!=null)node.textContent=content;return node;};
 const icon=name=>{const el=make("i");el.dataset.icon=name;return el;};
 const familyNames={watch:"手表",phone:"iPhone",other:"其他"};
+const compactScreen=matchMedia("(max-width: 760px), (max-width: 960px) and (pointer: coarse), (max-width: 960px) and (max-height: 500px)");
 let report, demoReport, modelRequest, demo=true, scope="", from=0, to=0, preset="all", family="watch", scale="month";
-let summary, deviceTotals=new Map(), chartItems=[], activeBar=-1, shareTheme="light", shareRatio="portrait";
+let summary, allDevicesSummary, deviceTotals=new Map(), chartItems=[], activeBar=-1, shareTheme="light", shareRatio="portrait";
 let catalog={}, cover=[], studioKey="";
 let posterURL=null, posterFile=null, posterRun=0, readRun=0, reading=false, worker=null, toastTimer;
+let dialogScrollY=null;
 const selected=()=>report?.devices.find(d=>d.name===scope);
 function phoneView() {
   if (scope) return selected()?.family==="phone";
@@ -25,6 +27,14 @@ function notice(message) {
   $("toast").textContent=message;$("toast").hidden=false;
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,3200);
 }
+function releaseDialogScroll() {
+  if (dialogScrollY===null || document.querySelector("dialog[open]")) return;
+  const top=dialogScrollY;
+  dialogScrollY=null;
+  document.documentElement.classList.remove("dialog-locked");
+  document.body.style.removeProperty("--dialog-offset");
+  window.scrollTo({top,behavior:"instant"});
+}
 function openDialog(name) {
   const next=$("dialog-"+name);
   const old=document.querySelector("dialog[open]");
@@ -32,6 +42,11 @@ function openDialog(name) {
   if(old) {
     if(old.id==="dialog-import" && reading) stopRead();
     old.close();
+  }
+  if (compactScreen.matches && dialogScrollY===null) {
+    dialogScrollY=window.scrollY;
+    document.body.style.setProperty("--dialog-offset",-dialogScrollY+"px");
+    document.documentElement.classList.add("dialog-locked");
   }
   next.showModal();
   next.scrollTop=0;
@@ -41,8 +56,10 @@ function closeDialog() {
   const dialog=document.querySelector("dialog[open]");
   if(dialog?.id==="dialog-import" && reading) stopRead();
   dialog?.close();
+  releaseDialogScroll();
 }
 for(const dialog of document.querySelectorAll("dialog")) {
+  dialog.addEventListener("close",releaseDialogScroll);
   dialog.addEventListener("click",e=>{
     if(e.target!==dialog)return;
     const r=dialog.getBoundingClientRect();
@@ -57,11 +74,13 @@ function setNav(name) {
   });
 }
 function showScopeOptions() {
-  const select=$("scope");
+  const select=$("scope"),tabs=$("family-switch");
+  tabs.replaceChildren();
   select.replaceChildren(new Option("全部设备",""));
   for(const f of ["watch","phone","other"]) {
     const devices=report.devices.filter(d=>d.family===f);
     if(!devices.length)continue;
+    const tab=make("button","",familyNames[f]);tab.dataset.family=f;tabs.append(tab);
     const group=make("optgroup");group.label=familyNames[f];
     for(const dev of devices)group.append(new Option(dev.name,dev.name));
     select.append(group);
@@ -70,18 +89,23 @@ function showScopeOptions() {
 function loadReport(data,isDemo) {
   report=data;demo=isDemo;scope="";from=data.first;to=data.last;preset="all";
   family=["watch","phone","other"].find(f=>data.devices.some(d=>d.family===f)) || "other";
-  showScopeOptions();activeBar=-1;studioKey="";refresh();
+  showScopeOptions();activeBar=-1;studioKey="";refreshRange();
 }
-function refresh() {
+function refreshRange() {
+  deviceTotals=new Map(report.devices.map(d=>[d.name,summarize(d.days,from,to)]));
+  allDevicesSummary=summarize(report.days,from,to);
+  refresh();
+}
+function refresh(keepDeviceList=false) {
   if(!report)return;
   const device=selected(), phone=phoneView();
-  deviceTotals=new Map(report.devices.map(d=>[d.name,summarize(d.days,from,to)]));
-  summary=device?deviceTotals.get(scope):summarize(report.days,from,to);
+  summary=device?deviceTotals.get(scope):allDevicesSummary;
   $("source-badge").textContent=demo?"示例数据":"本机数据";
   $("source-badge").classList.toggle("real",!demo);$("back-demo").hidden=demo;
   $("period-label").textContent=shortDay(from)+" — "+shortDay(to);
   $("period-button").querySelector("span").textContent={all:"全部时间","365":"近一年","90":"近 90 天","30":"近 30 天",custom:"自选时间"}[preset];
   $("scope").value=scope;$("scope-label").textContent=scope || "全部设备";
+  $("device-view-report").hidden=!scope;
   $("cover-reset").hidden=!scope;
   const watchers=report.devices.filter(d=>d.family==="watch" && deviceTotals.get(d.name).days.length).length;
   const phones=report.devices.filter(d=>d.family==="phone" && deviceTotals.get(d.name).days.length).length;
@@ -105,13 +129,19 @@ function refresh() {
   ];
   for(const [key,title,value,unit,foot,glyph] of matrix) {
     $("metric-title-"+key).textContent=title;
-    $("metric-"+key).replaceChildren(document.createTextNode(value),make("small","",unit));
+    const metric=$("metric-"+key);
+    if (phone && key==="heart" && summary.steps>=1000000) {
+      const compact=new Intl.NumberFormat("zh-CN",{notation:"compact",maximumFractionDigits:1}).format(summary.steps);
+      metric.replaceChildren(make("span","wide-count",value),make("span","small-count",compact),make("small","",unit));
+    } else metric.replaceChildren(document.createTextNode(value),make("small","",unit));
     $("foot-"+key).textContent=foot;
     const b=document.querySelector('[data-metric="'+key+'"]');
     b.setAttribute("aria-label",title+" "+value+" "+unit+"，查看统计详情");
     b.querySelector("i").dataset.icon=glyph;
   }
-  paintSparks(); drawTrend();drawDevices();drawDetails();renderIcons();
+  paintSparks();drawTrend();
+  if (keepDeviceList) updateDeviceSelection(); else drawDevices();
+  drawDetails();renderIcons();
 }
 function paintSparks() {
   if(!summary)return;
@@ -174,7 +204,7 @@ function drawTrend() {
   const peak=Math.max(...chartItems.map(b=>b.seconds)), top=axisTop(peak/3600);
   const axis=make("div","y-axis");
   for(let i=3;i>=0;i--)axis.append(make("span","",Number((top*i/3).toFixed(1)).toString()));
-  const columns=make("div","plot-columns");
+  const columns=make("div",chartItems.length>7?"plot-columns dense":"plot-columns");
   const grid=make("div","plot-grid");grid.setAttribute("aria-hidden","true");
   for(let i=0;i<4;i++)grid.append(make("i"));
   columns.append(grid);
@@ -184,7 +214,8 @@ function drawTrend() {
     const well=make("span","bar-well"), bar=make("span","chart-bar"+(item.seconds?"":" bar-empty"));
     bar.style.height=Math.max(.5,item.seconds/3600/top*100)+"%";
     well.append(bar);b.append(well,make("span","x-label",item.label));columns.append(b);
-    b.addEventListener("pointerenter",()=>markBar(i));b.addEventListener("focus",()=>markBar(i));
+    b.addEventListener("pointerenter",event=>{if(event.pointerType==="mouse")markBar(i);});
+    b.addEventListener("focus",()=>{if(b.matches(":focus-visible"))markBar(i);});
   });
   $("trend-chart").replaceChildren(axis,columns);
   markBar(activeBar>=0 && activeBar<chartItems.length?activeBar:chartItems.findIndex(b=>b.seconds===peak));
@@ -196,21 +227,30 @@ function markBar(index) {
   document.querySelectorAll("[data-bucket]").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
 }
 function chooseDevice(name) {
-  scope=name;family=selected()?.family || family;activeBar=-1;refresh();
+  const previousFamily=family;
+  scope=name;family=selected()?.family || family;activeBar=-1;
+  refresh(family===previousFamily);
+}
+function updateDeviceSelection() {
+  for (const button of $("device-list").children) {
+    const active=button.dataset.device===scope;
+    button.setAttribute("aria-pressed",String(active));
+    button.classList.toggle("selected",active);
+    button.querySelector(".select-mark").textContent=active?"✓":"+";
+  }
 }
 function drawDevices() {
-  const tabs=$("family-switch"), list=$("device-list");tabs.replaceChildren();list.replaceChildren();
-  for(const f of ["watch","phone","other"]) {
-    if(!report.devices.some(d=>d.family===f))continue;
-    const b=make("button",family===f?"chosen":"",familyNames[f]);
-    b.dataset.family=f;b.setAttribute("aria-pressed",String(family===f));tabs.append(b);
+  const list=$("device-list");list.replaceChildren();
+  for(const tab of $("family-switch").children) {
+    const active=tab.dataset.family===family;
+    tab.classList.toggle("chosen",active);tab.setAttribute("aria-pressed",String(active));
   }
   const data=report.devices.filter(d=>d.family===family)
     .map(d=>({d,value:deviceTotals.get(d.name)[family==="phone"?"phone":"exercise"],records:deviceTotals.get(d.name).days.length}))
     .sort((a,b)=>b.value-a.value || b.records-a.records || a.d.name.localeCompare(b.d.name));
   for(const {d,value} of data) {
-    const active=scope===d.name, b=make("button","device-row"+(active?" selected":""));
-    b.dataset.device=active?"":d.name;b.setAttribute("aria-pressed",String(active));
+    const b=make("button","device-row");
+    b.dataset.device=d.name;
     b.setAttribute("aria-label",d.name+"，"+(family==="phone"?"活动记录":"运动时长")+duration(value)+"，筛选报告");
     const entry=catalog[d.name], box=make("span","device-photo");
     const palette=paletteFor(d.name,d.family==="phone");
@@ -225,9 +265,10 @@ function drawDevices() {
     const inner=make("span","device-inner");
     const label=d.family==="watch" && d.name.startsWith("Apple Watch ")?"Apple Watch":d.family==="phone"?"活动记录":"记录来源";
     inner.append(make("span","device-kind",label),make("span","device-name",shortModel(d.name)),make("span","device-hours",duration(value)));
-    const pick=make("span","select-mark",active?"✓":"+");pick.setAttribute("aria-hidden","true");
+    const pick=make("span","select-mark");pick.setAttribute("aria-hidden","true");
     b.append(box,inner,pick);list.append(b);
   }
+  updateDeviceSelection();
 }
 function artworkDialog() {
   const list=$("art-sources");list.replaceChildren();
@@ -321,7 +362,7 @@ $("range-form").addEventListener("submit",e=>{
   if(!Number.isFinite(f) || !Number.isFinite(t) || f>t || f<report.first || t>report.last){
     $("date-error").textContent="请选择记录范围内的日期，开始日期应早于或等于结束日期。";$("date-error").hidden=false;return;
   }
-  from=f;to=t;preset=rangeDraft;activeBar=-1;closeDialog();refresh();
+  from=f;to=t;preset=rangeDraft;activeBar=-1;closeDialog();refreshRange();
 });
 for(const el of [$("date-from"),$("date-to")])el.addEventListener("input",()=>{rangeDraft="custom";updatePresets();$("date-error").hidden=true;});
 $("scope").addEventListener("change",e=>chooseDevice(e.target.value));
@@ -389,6 +430,7 @@ async function drawPoster() {
   const run=++posterRun;
   for(const [key,value] of [["theme",shareTheme],["ratio",shareRatio]])document.querySelectorAll("[data-"+key+"]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[key]===value)));
   $("save-poster").disabled=true;$("native-share").hidden=true;
+  $("share-hint").textContent="正在生成图片…";
   $("share-summary").textContent=(scope || "全部设备")+" · "+(demo?"示例数据":"本机数据");
   try{
     const blob=await posterBlob({summary,scope,cover,phone:phoneView(),from,to,demo,theme:shareTheme,ratio:shareRatio});
@@ -398,15 +440,28 @@ async function drawPoster() {
     const fileScope=scope ? shortModel(scope).replace(/[^\p{L}\p{N} -]/gu,"") : "全部设备";
     posterFile=new File([blob],"WatchHours-"+fileScope+"-"+(demo?"示例-":"")+isoDay(to)+".png",{type:"image/png"});
     $("save-poster").disabled=false;
-    $("native-share").hidden=!(navigator.canShare && navigator.canShare({files:[posterFile]}));
-  }catch(_){if(run===posterRun){$("share-summary").textContent="图片生成失败，请重新选择风格再试。";}}
+    const shareButton=$("native-share"), downloadButton=$("save-poster");
+    const canShareFile=typeof navigator.share==="function" && navigator.canShare?.({files:[posterFile]});
+    const nativeFirst=canShareFile && compactScreen.matches;
+    shareButton.hidden=!canShareFile;
+    shareButton.textContent=nativeFirst?"分享或存储图像":"系统分享";
+    shareButton.classList.toggle("btn-dark",Boolean(nativeFirst));
+    downloadButton.classList.toggle("btn-dark",!nativeFirst);
+    shareButton.parentElement.prepend(nativeFirst?shareButton:downloadButton);
+    $("share-hint").textContent=nativeFirst?"在系统菜单中选择「存储图像」，或长按预览图保存。":"手机上也可以长按预览图保存。";
+  }catch(_){if(run===posterRun){$("share-hint").textContent="图片生成失败，请重新选择风格再试。";}}
 }
-$("dialog-share").addEventListener("close",()=>{posterRun++;if(posterURL)URL.revokeObjectURL(posterURL);posterURL=null;posterFile=null;$("poster-preview").removeAttribute("src");});
+$("dialog-share").addEventListener("close",()=>{if($("dialog-share").open)return;posterRun++;if(posterURL)URL.revokeObjectURL(posterURL);posterURL=null;posterFile=null;$("poster-preview").removeAttribute("src");});
 $("save-poster").onclick=()=>{
   if(!posterURL || !posterFile)return;
   const link=make("a");link.href=posterURL;link.download=posterFile.name;document.body.append(link);link.click();link.remove();
 };
-$("native-share").onclick=async()=>{if(!posterFile)return;try{await navigator.share({files:[posterFile]});}catch(e){if(e.name!=="AbortError")notice("请使用保存 PNG 或长按图片保存。");}};
+$("native-share").onclick=async()=>{if(!posterFile)return;try{await navigator.share({files:[posterFile]});}catch(e){if(e.name!=="AbortError")$("share-hint").textContent="系统分享未能打开。可以点「保存 PNG」，或长按预览图保存。";}};
+function showReport() {
+  setNav("overview");
+  $("cover-name").focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+}
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");
   if(!b)return;
@@ -416,6 +471,7 @@ document.addEventListener("click",e=>{
   else if(d.action==="art")artworkDialog();
   else if(d.action==="guide" || d.action==="method")openDialog(d.action);
   else if(d.action==="period")periodDialog();
+  else if(d.action==="selected-report")showReport();
   else if(d.action==="share" && summary){openDialog("share");drawPoster();}
   else if(d.nav){setNav(d.nav);if(d.nav==="overview")window.scrollTo({top:0,behavior:"smooth"});else $("devices").scrollIntoView({behavior:"smooth",block:"start"});}
   else if(d.metric)metricDetail(d.metric);
@@ -423,10 +479,17 @@ document.addEventListener("click",e=>{
   else if(d.family){family=d.family;drawDevices();}
   else if(d.zoom)productDialog(d.zoom);
   else if(d.device!==undefined){
-    const scrollToCover=b.classList.contains("device-row");
-    chooseDevice(d.device);
-    if(scrollToCover) $("hero").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
-    $("cover-name").focus({preventScroll:true});
+    const row=b.classList.contains("device-row");
+    const keepPosition=row && compactScreen.matches;
+    const top=keepPosition?b.getBoundingClientRect().top:0;
+    chooseDevice(row && scope===d.device?"":d.device);
+    if(keepPosition) {
+      // A longer model name can change the hero height above the tapped row.
+      const shift=b.getBoundingClientRect().top-top;
+      if(Math.abs(shift)>1)window.scrollBy({top:shift,behavior:"instant"});
+    }
+    else if(row)showReport();
+    else if(e.detail===0)$("cover-name").focus({preventScroll:true});
   }
   else if(d.bucket!==undefined)markBar(+d.bucket);
   else if(d.preset){
@@ -438,6 +501,6 @@ document.addEventListener("click",e=>{
 });
 renderIcons();
 try {
-  [demoReport,catalog]=await Promise.all([jsonAsset("demo.json"),jsonAsset("devices/catalog.json").catch(()=>({}))]);
+  [demoReport,catalog]=await Promise.all([jsonAsset("demo.json"),jsonAsset("devices/catalog.json?v=3").catch(()=>({}))]);
   if(!report)loadReport(demoReport,true);else refresh();
 }catch(_){$("period-label").textContent="导入健康文件即可生成报告";notice("示例暂未加载，可直接导入健康文件。");}

@@ -96,6 +96,20 @@ export function renderIcons(container=document) {
     ctx.strokeStyle=getComputedStyle(el).color;ctx.stroke(new Path2D(path));el.dataset.painted=el.dataset.icon;
   }
 }
+export function fillRoundedRect(ctx,x,y,width,height,radius) {
+  const r=Math.min(radius,width/2,height/2);
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x,y,width,height,r);
+  else {
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+width,y,x+width,y+height,r);
+    ctx.arcTo(x+width,y+height,x,y+height,r);
+    ctx.arcTo(x,y+height,x,y,r);
+    ctx.arcTo(x,y,x+width,y,r);
+    ctx.closePath();
+  }
+  ctx.fill();
+}
 export function sparkline(canvas,values,color,bars=false) {
   const w=canvas.clientWidth || 85,h=canvas.clientHeight || 30,dpr=Math.min(window.devicePixelRatio || 1,3);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
@@ -107,7 +121,7 @@ export function sparkline(canvas,values,color,bars=false) {
     values.forEach((v,i)=>{
       const height=Math.max(1,(v || 0)/max*(h-2));
       ctx.fillStyle=i===values.indexOf(max)?color:color+"80";
-      ctx.beginPath();ctx.roundRect(i*step,h-height,Math.max(1,step*.64),height,Math.min(1.5,height/2));ctx.fill();
+      fillRoundedRect(ctx,i*step,h-height,Math.max(1,step*.64),height,1.5);
     });return;
   }
   const min=Math.min(...list), range=Math.max(1,max-min);

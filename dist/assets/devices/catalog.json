@@ -15,7 +15,8 @@
     "file": "watch-series-7.webp",
     "source": "https://www.apple.com/newsroom/2021/09/apple-reveals-apple-watch-series-7-featuring-the-largest-most-advanced-display/",
     "asset": "https://www.apple.com/newsroom/images/product/watch/standard/Apple_watch-series7_nike-01_09142021_carousel.jpg.large_2x.jpg",
-    "finish": "午夜色铝金属表壳，黑色 Nike 回环式运动表带"
+    "finish": "午夜色铝金属表壳，黑色 Nike 回环式运动表带",
+    "revision": "312ee6499e"
   },
   "Apple Watch (1st generation)": {
     "file": "watch-first.webp",
@@ -27,97 +28,113 @@
     "file": "watch-series-1.webp",
     "source": "https://support.apple.com/en-us/111985",
     "asset": "https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111985_alu-silver.jpg",
-    "finish": "银色铝金属"
+    "finish": "银色铝金属",
+    "revision": "dc910926d1"
   },
   "Apple Watch Series 2": {
     "file": "watch-series-2.webp",
     "source": "https://support.apple.com/en-tm/112022",
     "asset": "https://cdsassets.apple.com/live/SZLF0YNV/images/sp/112022_alu-spacegray-nike.jpg",
-    "finish": "深空灰色铝金属 · Nike 运动表带"
+    "finish": "深空灰色铝金属 · Nike 运动表带",
+    "revision": "f3765c06ab"
   },
   "Apple Watch Series 3": {
     "file": "watch-series-3.webp",
     "source": "https://www.apple.com/newsroom/2017/09/apple-watch-series-3-features-built-in-cellular-and-more/",
-    "asset": "https://www.apple.com/newsroom/images/product/watch/standard/watch_series_3_ceramic_newband_carousel.jpg.large.jpg",
-    "finish": "灰色陶瓷"
+    "asset": "https://www.apple.com/newsroom/images/product/watch/standard/watch_series_3_ceramic_newband_carousel.jpg.large_2x.jpg",
+    "finish": "灰色陶瓷",
+    "revision": "b217bd4ef1"
   },
   "Apple Watch Series 4": {
     "file": "watch-series-4.webp",
     "source": "https://www.apple.com/newsroom/2018/09/redesigned-apple-watch-series-4-revolutionizes-communication-fitness-and-health/",
-    "asset": "https://www.apple.com/newsroom/images/product/watch/standard/apple-watch-series4_gold-milanese_09122018_carousel.jpg.large.jpg",
-    "finish": "金色不锈钢 · 米兰尼斯表带"
+    "asset": "https://www.apple.com/newsroom/images/product/watch/standard/apple-watch-series4_gold-milanese_09122018_carousel.jpg.large_2x.jpg",
+    "finish": "金色不锈钢 · 米兰尼斯表带",
+    "revision": "c2b4c231cd"
   },
   "Apple Watch Series 5": {
     "file": "watch-series-5.webp",
     "source": "https://www.apple.com/newsroom/2019/09/apple-unveils-apple-watch-series-5/",
-    "asset": "https://www.apple.com/newsroom/images/product/watch/standard/Apple_watch_series_5-pomegranate-band-gold-aluminum-case-091019_carousel.jpg.large.jpg",
-    "finish": "金色铝金属 · 石榴红色回环式运动表带"
+    "asset": "https://www.apple.com/newsroom/images/product/watch/standard/Apple_watch_series_5-pomegranate-band-gold-aluminum-case-091019_carousel.jpg.large_2x.jpg",
+    "finish": "金色铝金属 · 石榴红色回环式运动表带",
+    "revision": "a216497251"
   },
   "Apple Watch Series 6": {
     "file": "watch-series-6.webp",
     "source": "https://www.apple.com/newsroom/2020/09/apple-watch-series-6-delivers-breakthrough-wellness-and-fitness-capabilities/",
-    "asset": "https://www.apple.com/newsroom/images/product/watch/standard/Apple_watch-series-6-aluminum-blue-case_09152020_carousel.jpg.large.jpg",
-    "finish": "蓝色铝金属 · 蓝色编织单圈表带"
+    "asset": "https://www.apple.com/newsroom/images/product/watch/standard/Apple_watch-series-6-aluminum-blue-case_09152020_carousel.jpg.large_2x.jpg",
+    "finish": "蓝色铝金属 · 蓝色编织单圈表带",
+    "revision": "1ad86ac0b5"
   },
   "Apple Watch Series 8": {
     "file": "watch-series-8.webp",
     "source": "https://www.apple.com/newsroom/2022/09/apple-reveals-apple-watch-series-8-and-the-new-apple-watch-se/",
-    "asset": "https://www.apple.com/newsroom/images/product/watch/lifestyle/Apple-Watch-S8-aluminum-starlight-220907_inline.jpg.large.jpg",
-    "finish": "星光色铝金属"
+    "asset": "https://www.apple.com/newsroom/images/product/watch/lifestyle/Apple-Watch-S8-aluminum-starlight-220907_inline.jpg.large_2x.jpg",
+    "finish": "星光色铝金属",
+    "revision": "57aff19ade"
   },
   "Apple Watch Series 10": {
     "file": "watch-series-10.webp",
     "source": "https://www.apple.com/newsroom/2024/09/introducing-apple-watch-series-10/",
-    "asset": "https://www.apple.com/newsroom/images/2024/09/introducing-apple-watch-series-10/article/Apple-Watch-Series-10-aluminum-rose-gold-240909_inline.jpg.large.jpg",
-    "finish": "玫瑰金色铝金属"
+    "asset": "https://www.apple.com/newsroom/images/2024/09/introducing-apple-watch-series-10/article/Apple-Watch-Series-10-aluminum-rose-gold-240909_inline.jpg.large_2x.jpg",
+    "finish": "玫瑰金色铝金属",
+    "revision": "7986337517"
   },
   "Apple Watch Series 11": {
     "file": "watch-series-11.webp",
     "source": "https://www.apple.com/newsroom/2025/09/apple-debuts-apple-watch-series-11-featuring-groundbreaking-health-insights/",
-    "asset": "https://www.apple.com/newsroom/images/2025/09/apple-debuts-apple-watch-series-11-featuring-groundbreaking-health-insights/article/Apple-Watch-Series-11-titanium-slate-250909_inline.jpg.large.jpg",
-    "finish": "石板色钛金属"
+    "asset": "https://www.apple.com/newsroom/images/2025/09/apple-debuts-apple-watch-series-11-featuring-groundbreaking-health-insights/article/Apple-Watch-Series-11-titanium-slate-250909_inline.jpg.large_2x.jpg",
+    "finish": "石板色钛金属",
+    "revision": "6ab7aa2217"
   },
   "Apple Watch Series 12": {
     "file": "watch-series-12.webp",
     "source": "https://www.apple.com/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
-    "asset": "https://www.apple.com/newsroom/images/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/article/Apple-Watch-Series-12-Dark-Bronze-Aluminum-with-Olive-Sport-Band-260909_inline.jpg.large.jpg",
-    "finish": "深古铜色铝金属 · 橄榄色运动型表带"
+    "asset": "https://www.apple.com/newsroom/images/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/article/Apple-Watch-Series-12-Dark-Bronze-Aluminum-with-Olive-Sport-Band-260909_inline.jpg.large_2x.jpg",
+    "finish": "深古铜色铝金属 · 橄榄色运动型表带",
+    "revision": "643d3e82d1"
   },
   "Apple Watch SE (1st generation)": {
     "file": "watch-se-1.webp",
     "source": "https://www.apple.com/newsroom/2020/09/apple-watch-se-the-ultimate-combination-of-design-function-and-value/",
-    "asset": "https://www.apple.com/newsroom/images/product/watch/lifestyle/Apple_watch-se-watchface_09152020_carousel.jpg.large.jpg",
-    "finish": "玫瑰金色铝金属 · 回环式运动表带"
+    "asset": "https://www.apple.com/newsroom/images/product/watch/lifestyle/Apple_watch-se-watchface_09152020_carousel.jpg.large_2x.jpg",
+    "finish": "玫瑰金色铝金属 · 回环式运动表带",
+    "revision": "2741270728"
   },
   "Apple Watch SE (2nd generation)": {
     "file": "watch-se-2.webp",
     "source": "https://www.apple.com/newsroom/2022/09/apple-reveals-apple-watch-series-8-and-the-new-apple-watch-se/",
-    "asset": "https://www.apple.com/newsroom/images/product/watch/lifestyle/Apple-Watch-SE-aluminum-starlight-220907_inline.jpg.large.jpg",
-    "finish": "星光色铝金属"
+    "asset": "https://www.apple.com/newsroom/images/product/watch/lifestyle/Apple-Watch-SE-aluminum-starlight-220907_inline.jpg.large_2x.jpg",
+    "finish": "星光色铝金属",
+    "revision": "076e379a1f"
   },
   "Apple Watch SE (3rd generation)": {
     "file": "watch-se-3.webp",
     "source": "https://www.apple.com/shop/product/fehg4lw/a/Refurbished-Apple-Watch-SE-3-GPS-44mm-Starlight-Aluminum-Case-with-S-M-Starlight-Sport-Band",
-    "asset": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-44-se-3-nc-alum-starlight-sport-band-starlight?wid=4000&hei=4000&fmt=jpeg&qlt=90&.v=1795041950353",
-    "finish": "星光色铝金属 · 星光色运动型表带"
+    "asset": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-44-se-3-nc-alum-starlight-sport-band-starlight?wid=1600&hei=1600&fmt=png-alpha&.v=1795041950353",
+    "finish": "星光色铝金属 · 星光色运动型表带",
+    "revision": "df2f33e109"
   },
   "Apple Watch Ultra": {
     "file": "watch-ultra.webp",
     "source": "https://www.apple.com/newsroom/2022/09/introducing-apple-watch-ultra/",
-    "asset": "https://www.apple.com/newsroom/images/product/watch/standard/Apple-Watch-Ultra-Orange-Alpine-Loop-Wayfinder-face-220907_inline.jpg.large.jpg",
-    "finish": "原色钛金属 · 橙色高山回环式表带"
+    "asset": "https://www.apple.com/newsroom/images/product/watch/standard/Apple-Watch-Ultra-Orange-Alpine-Loop-Wayfinder-face-220907_inline.jpg.large_2x.jpg",
+    "finish": "原色钛金属 · 橙色高山回环式表带",
+    "revision": "d6937b51c3"
   },
   "Apple Watch Ultra 3": {
     "file": "watch-ultra-3.webp",
     "source": "https://www.apple.com/shop/product/fewh4lw/a/Refurbished-Apple-Watch-Ultra-3-GPS-Cellular-49mm-Natural-Titanium-Case-with-Anchor-Blue-Ocean-Band",
-    "asset": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-49-ultra-natural-titanium-anchor-blue?wid=4000&hei=4000&fmt=jpeg&qlt=90&.v=1795043558485",
-    "finish": "原色钛金属 · 蓝色海洋表带"
+    "asset": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-49-ultra-natural-titanium-anchor-blue?wid=1600&hei=1600&fmt=png-alpha&.v=1795043558485",
+    "finish": "原色钛金属 · 蓝色海洋表带",
+    "revision": "8b699889e2"
   },
   "Apple Watch Ultra 4": {
     "file": "watch-ultra-4.webp",
     "source": "https://www.apple.com/newsroom/2026/09/apple-unveils-apple-watch-ultra-4/",
-    "asset": "https://www.apple.com/newsroom/images/2026/09/apple-unveils-apple-watch-ultra-4/article/Apple-Watch-Ultra-4-Trail-Loop-sand-260909_inline.jpg.large.jpg",
-    "finish": "原色钛金属 · 沙色野径回环式表带"
+    "asset": "https://www.apple.com/newsroom/images/2026/09/apple-unveils-apple-watch-ultra-4/article/Apple-Watch-Ultra-4-Trail-Loop-sand-260909_inline.jpg.large_2x.jpg",
+    "finish": "原色钛金属 · 沙色野径回环式表带",
+    "revision": "ce01699370"
   },
   "iPhone Duo": {
     "file": "iphone-duo.webp",

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {readFile,stat} from "node:fs/promises";
-import {summarize} from "../dist/src/report.js";
+import {summarize,fillRoundedRect} from "../dist/src/report.js";
 import {coverModels,shortModel,productLayout,calendarDots,photoURL} from "../dist/src/gallery.js";
 const root=new URL("../dist/",import.meta.url);
 const readJSON=async name=>JSON.parse(await readFile(new URL(name,root),"utf8"));
@@ -11,7 +12,13 @@ for (const [name,art] of Object.entries(catalog)) {
   assert.ok((await stat(new URL("assets/devices/"+art.file,root))).size>1000,name);
   assert.match(new URL(art.source).hostname,/(^|\.)apple\.com$/);
   assert.match(new URL(art.asset).hostname,/(^|\.)(apple\.com|cdn-apple\.com)$/);
-  assert.equal(new URL(photoURL(art)).pathname.split("/").at(-1),art.file);
+  const url=new URL(photoURL(art));
+  assert.equal(url.pathname.split("/").at(-1),art.file);
+  if (art.revision) {
+    const bytes=await readFile(new URL("assets/devices/"+art.file,root));
+    assert.equal(art.revision,createHash("sha256").update(bytes).digest("hex").slice(0,10),name);
+    assert.equal(url.searchParams.get("v"),art.revision);
+  }
 }
 const totals=new Map(report.devices.map(d=>[d.name,summarize(d.days,report.first,report.last)]));
 const overview=coverModels(report.devices,totals,"",false,catalog);
@@ -27,4 +34,15 @@ assert.equal(coverModels(report.devices,totals,"",true,catalog).length,2);
 assert.deepEqual(calendarDots([{day:7},{day:9}],7,10),[true,false,true,false]);
 assert.equal(shortModel("Apple Watch SE (2nd generation)"),"SE （第 2 代）");
 for(const n of [1,2,3]) assert.equal(productLayout(n).length,n);
+// A context without roundRect must still draw sparklines and poster corners.
+const corners=[];
+let fills=0;
+const olderContext={
+  beginPath(){}, moveTo(){}, closePath(){},
+  arcTo(...args){corners.push(args);},
+  fill(){fills++;}
+};
+fillRoundedRect(olderContext,2,3,4,6,10);
+assert.deepEqual(corners,[[6,3,6,9,2],[6,9,2,9,2],[2,9,2,3,2],[2,3,6,3,2]]);
+assert.equal(fills,1);
 console.log("72 model-specific photos validated. Model selection, discovery, source URLs, device family, missing artwork and date filtering passed.");
